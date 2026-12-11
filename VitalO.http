@@ -1,0 +1,6 @@
+@VitalO_HostAddress = http://localhost:5058
+
+GET {{VitalO_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

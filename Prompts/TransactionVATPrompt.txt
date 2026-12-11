@@ -1,0 +1,3 @@
+﻿When the user wants to set a transaction vat after creating it, let the user doubble click on the div containing the transactionVAT and set the isCurrent state to that vat as true. Let the border for the vat that is currently in use be green and the others be red.
+
+
