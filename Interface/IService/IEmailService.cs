@@ -4,7 +4,8 @@ namespace VitalO.Interface.IService
 {
     public interface IEmailService
     {
-        Task<BaseResponse> SendEmail(CreateEmailDto createEmail);
+        Task<BaseResponse> CreateEmail(CreateEmailDto createEmail);
+        Task<BaseResponse> SendEmail(SendEmailDto sendEmail);
         Task<EmailResponse> GetAllEmails();
     }
 }

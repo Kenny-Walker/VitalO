@@ -13,7 +13,7 @@ namespace VitalO.Models.DTOs
     }
     public class SendEmailDto
     {
-        public List<int?> ReceiverId { get; set; }
+        public List<int?> UserId { get; set; }
         public int EmailId { get; set; } 
     }
     public class GetEmailDto

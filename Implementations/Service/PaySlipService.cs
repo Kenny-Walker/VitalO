@@ -1,4 +1,5 @@
-﻿using VitalO.Entities.Finance;
+﻿using VitalO.Entities;
+using VitalO.Entities.Finance;
 using VitalO.Implementations.Repository;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
@@ -9,11 +10,50 @@ namespace VitalO.Implementations.Service
     public class PaySlipService : IPaySlipService
     {
         IPaySlipRepo _slipRepo;
-        public PaySlipService(IPaySlipRepo slipRepo)
+        IEmployeeRepo _employeeRepo;
+        INotificationRepo _notificationRepo;
+        public PaySlipService(IPaySlipRepo slipRepo, IEmployeeRepo employeeRepo, INotificationRepo notificationRepo)
         {
             _slipRepo = slipRepo;
+            _employeeRepo = employeeRepo;
+            _notificationRepo = notificationRepo;
         }
-        //Creation of Payslip will be a background service
+
+        public async Task<BaseResponse> CreatePaySlips()
+        {
+            var employee = await _employeeRepo.GetAllAsync(x => x.isFired == false);
+            if(employee == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Failed To Get Employees",
+                    Success = false
+                };
+            }
+            foreach(var s in employee)
+            {
+                var payslip = new PaySlip()
+                {
+                    EmployeeId = s.Id,
+                    DatePaid = DateOnly.FromDateTime(DateTime.UtcNow),
+                    DueDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(1)),
+                };
+                await _slipRepo.CreateAsync(payslip);
+                var notification = new Notification()
+                {
+                    UserId = s.UserId,
+                    EntityId = payslip.Id,
+                    Entity = Entities.Enums.EntityType.PaySlip,
+                    Details = "Salary Paid",
+                };
+                await _notificationRepo.CreateAsync(notification);
+            }
+            return new BaseResponse()
+            {
+                Message = "Pay Slips Sent",
+                Success = true
+            };
+        }
         public async Task<PaySlipResponse> GetAllPaySlips()
         {
             var slip = await _slipRepo.GetPaySlips();

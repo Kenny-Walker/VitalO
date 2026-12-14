@@ -1,4 +1,5 @@
 ﻿using VitalO.Entities;
+using VitalO.Entities.Identity;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -35,23 +36,25 @@ namespace VitalO.Implementations.Service
             };
         }
 
-        public async Task<BaseResponse> GetNotification(int Id)
+        public async Task<NotificationResponse> GetNotifications()
         {
-            var notification = await _notificationRepo.GetNotification(Id);
+            var notification = await _notificationRepo.GetAllAsync();
             if (notification == null)
             {
-                return new SingleNotificationResponse()
+                return new NotificationResponse()
                 {
                     Data = null,
-                    Message = "Customer does not exist",
+                    Message = "Couldn't Retrieve Notifications",
                     Success = false
                 };
             }
-            return new SingleNotificationResponse()
+            var NotificationsList = new List<GetNotificationDto>();
+            foreach (var x in notification) NotificationsList.Add(GetNotificationDetails(x));
+            return new NotificationResponse
             {
-                Data = GetNotificationDetails(notification),
-                Message = "Notification Retrieved",
-                Success = true
+                Data = NotificationsList,
+                Success = true,
+                Message = "Notifications Retrieved Successfully"
             };
         }
 

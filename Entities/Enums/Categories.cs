@@ -6,7 +6,7 @@
     }
     public enum EmployeeType
     {
-        CEO = 1, CFO, HOO, Director, Adminitrator, Marketing, Acquisition, Accountant, SMM, Manager, Pharmacist, Attendant, Cashier, Adhoc
+        CEO = 1, CFO, HOO, Director, Adminitrator, SoftwareEngineer, Marketing, Acquisition, Accountant, SMM, Manager, Pharmacist, Attendant, Cashier, Adhoc
     }
     public enum CustomerStatus
     {
@@ -14,9 +14,9 @@
     }
     public enum EntityType
     {
-        Account =1, Expense, Income, PAYE, PaySlip, Revenue, Salary, Sale, StoreSupplier, Supplier, Tax, TaxRate, 
+        Account = 1, Expense, Income, PAYE, PaySlip, Revenue, Salary, Sale, StoreSupplier, Supplier, Tax, TaxRate, 
         User, Announcement, Employee, EmployeeAccount, EmployeeTeam, Meeting, StoreEmployee, Team, AIModel, BioData, Card, Chat,
-        Complaint, Customer, Email, Message, Metric, Order, OrderOTC, Product, Store, State, Region, Token, Transaction, TransactionVAT, VAT
+        Complaint, Customer, Email, Message, Metric, Order, OrderOTC, Product, Store, State, Region, Token, Transaction, TransactionVAT, VAT, Delivery
     }
     public enum ProductType
     {

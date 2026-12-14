@@ -6,6 +6,7 @@ namespace VitalO.Models.DTOs
 {
     public class CreateTeamDto
     {
+        public int UserId { get; set; }
         public string TeamName { get; set; }
         public TeamType teamType { get; set; }
     }

@@ -38,9 +38,43 @@ namespace VitalO.Implementations.Service
             };
         }
 
-        public Task<BaseResponse> SendEmail(CreateEmailDto createEmail)
+        public async Task<BaseResponse> CreateEmail(CreateEmailDto createEmail)
         {
-            throw new NotImplementedException();
+            var path = Path.Combine(Directory.GetCurrentDirectory() + "..\\Files\\Email\\");
+            if (!System.IO.Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+            }
+            var imagePath = "";
+            if (createEmail.File != null)
+            {
+                var fileName = Path.GetFileNameWithoutExtension(createEmail.File.FileName);
+                var filePath = Path.Combine(path, fileName);
+                var extension = Path.GetExtension(createEmail.File.FileName);
+                if (!System.IO.Directory.Exists(filePath))
+                {
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await createEmail.File.CopyToAsync(stream);
+                    }
+                    imagePath = fileName;
+                }
+            }
+            var email = new Email()
+            {
+                Title = createEmail.Title,
+                Info = createEmail.Info,
+                IsScheduled = createEmail.IsScheduled,
+                Time = DateTime.UtcNow,
+                ScheduledTime = createEmail.ScheduledTime,
+                File = imagePath,
+            };
+            await _emailRepo.CreateAsync(email);
+            return new BaseResponse()
+            {
+                Message = "Email Created Successfully",
+                Success = true
+            };
         }
         public GetEmailDto GetEmailDetails(Email x)
         {
@@ -67,6 +101,40 @@ namespace VitalO.Implementations.Service
                         UserType = c.User.UserType,
                     }
                 }).ToList()
+            };
+        }
+
+        public async Task<BaseResponse> SendEmail(SendEmailDto sendEmail)
+        {
+            var email = await _emailRepo.GetEmail(sendEmail.EmailId);
+            if(email == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Failed To Retrieve Email",
+                    Success = false
+                };
+            }
+            foreach(var x in sendEmail.UserId)
+            {
+                var user = await _userRepo.GetAsync(s => s.Id == x);
+                if (user == null)
+                {
+                    return new BaseResponse()
+                    {
+                        Message = "Failed To Retrieve User",
+                        Success = false
+                    };
+                }
+                //Send Email Service Provicer => Send In Blue or ZeptoMail
+                email.UserId.Add(x);
+                await _emailRepo.UpdateAsync(email);
+            }
+            
+            return new BaseResponse()
+            {
+                Message = "Email Sent",
+                Success = true
             };
         }
     }

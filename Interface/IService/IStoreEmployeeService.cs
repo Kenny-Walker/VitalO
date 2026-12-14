@@ -6,6 +6,5 @@ namespace VitalO.Interface.IService
     {
         Task<StoreEmployeeResponse> GetStoreEmployees(int StoreId);
         Task<BaseResponse> AddStoreEmployee(AssignStoreEmployeeDto assignEmployee);
-
     }
 }

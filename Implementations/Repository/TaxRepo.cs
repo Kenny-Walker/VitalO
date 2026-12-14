@@ -15,7 +15,7 @@ namespace VitalO.Implementations.Repository
 
         public async Task<IList<Tax>> GetTaxes()
         {
-            return await _Context.Taxes.Include(x => x.Income).Include(x => x.Expenses).OrderByDescending(x => x.Date).ToListAsync();
+            return await _Context.Taxes.Include(x => x.Income).Include(x => x.Expenses).OrderByDescending(x => x.EndDate).ToListAsync();
         }
     }
 }

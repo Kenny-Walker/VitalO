@@ -36,3 +36,35 @@ public class TokenServices : BackgroundService
         await Task.CompletedTask;
     }
 }
+public class PaySlipServices : BackgroundService
+{
+    IServiceScopeFactory _serviceScopeFactory;
+    public PaySlipServices(IServiceScopeFactory serviceScopeFactory)
+    {
+        _serviceScopeFactory = serviceScopeFactory;
+    }
+    protected async override Task ExecuteAsync(CancellationToken token)
+    {
+        using var vscope = _serviceScopeFactory.CreateScope();
+        var tokenContext = vscope.ServiceProvider.GetRequiredService<IPaySlipService>();
+        await tokenContext.CreatePaySlips();
+        await Task.Delay(DateTime.UtcNow.Month);
+        await Task.CompletedTask;
+    }
+}
+public class RevenueServices : BackgroundService
+{
+    IServiceScopeFactory _serviceScopeFactory;
+    public RevenueServices(IServiceScopeFactory serviceScopeFactory)
+    {
+        _serviceScopeFactory = serviceScopeFactory;
+    }
+    protected async override Task ExecuteAsync(CancellationToken token)
+    {
+        using var vscope = _serviceScopeFactory.CreateScope();
+        var tokenContext = vscope.ServiceProvider.GetRequiredService<IRevenueService>();
+        await tokenContext.CreateRevenue();
+        await Task.Delay(DateTime.UtcNow.Month);
+        await Task.CompletedTask;
+    }
+}

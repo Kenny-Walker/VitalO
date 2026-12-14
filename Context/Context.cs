@@ -53,5 +53,6 @@ namespace VitalO.Context
         public DbSet<Metric> Metrics { get; set; }
         public DbSet<PaySlip> PaySlips { get; set; }
         public DbSet<StoreSupplier> StoreSuppliers { get; set; }
+        public DbSet<Delivery> Deliveries { get; set; }
     }
 }

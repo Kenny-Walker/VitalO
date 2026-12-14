@@ -1,5 +1,9 @@
 ﻿namespace VitalO.Models.DTOs
 {
+    public class CreatePaySlipDto
+    {
+        public int EmployeeId { get; set; }
+    }
     public class GetPaySlipDto
     {
         public int Id { get; set; }

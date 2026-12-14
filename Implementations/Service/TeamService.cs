@@ -13,13 +13,15 @@ namespace VitalO.Implementations.Service
         IEmployeeRepo _employeeRepo;
         IEmployeeTeamRepo _employeeTeamRepo;
         INotificationRepo _notificationRepo;
-        public TeamService(IUserRepo userRepo, ITeamRepo teamRepo, IEmployeeRepo employeeRepo, IEmployeeTeamRepo employeeTeamRepo, INotificationRepo notificationRepo)
+        IOwnerRepo _ownerRepo;
+        public TeamService(IUserRepo userRepo, ITeamRepo teamRepo, IEmployeeRepo employeeRepo, IEmployeeTeamRepo employeeTeamRepo, INotificationRepo notificationRepo, IOwnerRepo ownerRepo)
         {
             _userRepo = userRepo;
             _teamRepo = teamRepo;
             _employeeRepo = employeeRepo;
             _employeeTeamRepo = employeeTeamRepo;
             _notificationRepo = notificationRepo;
+            _ownerRepo = ownerRepo;
         }
 
         public async Task<BaseResponse> AddEmployeeTeam(AddEmployeeTeamDto addEmployee)
@@ -58,12 +60,42 @@ namespace VitalO.Implementations.Service
 
         public async Task<BaseResponse> CreateTeam(CreateTeamDto createTeam)
         {
+            var owner = await _ownerRepo.GetOwnerByUserId(createTeam.UserId);
+            var employee = await _employeeRepo.GetEmployeeByUserId(createTeam.UserId);
+            if(owner == null || employee == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Invalid User",
+                    Success = false
+                };
+            }
             var team = new Team()
             {
                 TeamName = createTeam.TeamName,
                 teamType = createTeam.teamType
             };
             await _teamRepo.CreateAsync(team);
+            if (owner != null)
+            {
+                var teamOwner = new EmployeeTeam()
+                {
+                    UserOwnerId = createTeam.UserId,
+                    TeamId = team.Id
+                };
+                await _employeeTeamRepo.CreateAsync(teamOwner);
+                return new BaseResponse()
+                {
+                    Message = "Team Created Successfully",
+                    Success = true
+                };
+            }
+            var teamEmployee = new EmployeeTeam()
+            {
+                UserId = createTeam.UserId,
+                TeamId = team.Id
+            };
+            await _employeeTeamRepo.CreateAsync(teamEmployee);
             return new BaseResponse()
             {
                 Message = "Team Created Successfully",

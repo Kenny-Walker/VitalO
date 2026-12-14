@@ -6,7 +6,7 @@ namespace VitalO.Entities
 {
     public class Email : AuditableEntity
     {
-        public List<int?> ReceiverId { get; set; }
+        public List<int?> UserId { get; set; }
         public List<Customer> Customer { get; set; }
         public string? Title { get; set; }
         public string? File { get; set; }
