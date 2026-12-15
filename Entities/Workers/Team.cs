@@ -9,6 +9,7 @@ namespace VitalO.Entities.Workers
     {
         public string TeamName { get; set; }
         public TeamType teamType { get; set; }
+        public List<WorkerChat> Chats { get; set; }
         public List<EmployeeTeam> Employees { get; set; }
         public List<Meeting> Meeting { get; set; }
         public List<Announcement> Announcement { get; set; }

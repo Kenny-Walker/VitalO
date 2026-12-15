@@ -42,5 +42,8 @@
     {
         HomeDelivery = 1, PickUp
     }
-
+    public enum StatusTask
+    {
+        Pending = 1, Completed, Cancelled
+    }
 }
