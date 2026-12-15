@@ -185,6 +185,25 @@ namespace VitalO.Implementations.Service
                 Date = x.Date,
             };
         }
-        
+
+        public async Task<BaseResponse> DeleteAnnouncement(int Id)
+        {
+            var announcement = await _announcementRepo.GetAnnouncement(Id);
+            if (announcement == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Announcement Not Found",
+                    Success = false
+                };
+            }
+            announcement.IsDeleted = true;
+            await _announcementRepo.DeleteAsync(announcement);
+            return new BaseResponse()
+            {
+                Message = "Announcement Deleted",
+                Success = true
+            };
+        }
     }
 }

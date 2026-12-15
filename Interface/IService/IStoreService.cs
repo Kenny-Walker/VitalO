@@ -12,6 +12,5 @@ namespace VitalO.Interface.IService
         Task<BaseResponse> AssignManager(AssignManagerDto assignManager);
         Task<BaseResponse> UpdateStoreLocation(AddStoreLocationDto storeLocation);
         Task<BaseResponse> DeleteStore(int Id);
-        
     }
 }

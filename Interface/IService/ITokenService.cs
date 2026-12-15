@@ -6,6 +6,7 @@ namespace VitalO.Interface.IService
     {
         Task<BaseResponse> SendToken(CreateTokenDto createToken);
         Task<BaseResponse> CheckToken();
+        Task<TokenResponse> ViewTokens();
 
     }
 }

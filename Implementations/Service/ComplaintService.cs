@@ -171,5 +171,33 @@ namespace VitalO.Implementations.Service
                 }
             };
         }
+
+        public async Task<BaseResponse> CancelComplaint(int Id)
+        {
+            var complaint = await _complaintRepo.GetComplaint(Id);
+            if (complaint == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Complaint does not exist",
+                    Success = false
+                };
+            }
+            complaint.IsDeleted = true;
+            await _complaintRepo.DeleteAsync(complaint);
+            var notification = new Notification()
+            {
+                UserId = complaint.UserId,
+                EntityId = complaint.Id,
+                Entity = Entities.Enums.EntityType.Complaint,
+                Details = $"Your complaint of {complaint.Details} has been cancelled",
+            };
+            await _notificationRepo.CreateAsync(notification);
+            return new BaseResponse()
+            {
+                Message = "Complaint Cancelled",
+                Success = true
+            };
+        }
     }
 }

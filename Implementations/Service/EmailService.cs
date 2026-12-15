@@ -137,5 +137,25 @@ namespace VitalO.Implementations.Service
                 Success = true
             };
         }
+
+        public async Task<BaseResponse> DeleteEmail(int Id)
+        {
+            var email = await _emailRepo.GetEmail(Id);
+            if (email == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Email Not Found",
+                    Success = false
+                };
+            }
+            email.IsDeleted = true;
+            await _emailRepo.DeleteAsync(email);
+            return new BaseResponse()
+            {
+                Message = "Email Deleted",
+                Success = true
+            };
+        }
     }
 }

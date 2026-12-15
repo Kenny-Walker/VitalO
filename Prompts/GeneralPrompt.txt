@@ -1,1 +1,2 @@
 ﻿General Prompt comprising of APIs, Design texts etc.
+Product => Label details: Labels must be in English and show the device name, manufacturer name and address, product identifier, batch/lot number, contents, manufacturing and expiry dates, storage conditions, and intended use/directions (plus markings like "sterile" or "single use only" where applicable).

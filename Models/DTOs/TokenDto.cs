@@ -16,8 +16,8 @@ namespace VitalO.Models.DTOs
         public int UserId { get; set; }
         public GetUserDto User { get; set; }
         public string TokenKey { get; set; }
-        public DateTime StartTIme { get; set; }
-        public DateTime EndTIme { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
         public TokenPass Key { get; set; }
     }
     public class TokenResponse : BaseResponse

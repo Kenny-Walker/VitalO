@@ -7,5 +7,6 @@ namespace VitalO.Interface.IService
         Task<BaseResponse> CreateAnnouncement(CreateAnnouncementDto createAnnouncement);
         Task<BaseResponse> UpdateAnnouncement(UpdateAnnouncementDto updateAnnouncement);
         Task<AnnouncementResponse> GetTeamAnnouncment(int TeamId);
+        Task<BaseResponse> DeleteAnnouncement(int Id);
     }
 }

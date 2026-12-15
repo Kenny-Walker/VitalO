@@ -11,7 +11,7 @@ namespace VitalO.Entities
         public string TokenKey { get; set; }
         public TokenFunction TokenFunction { get; set; }
         public DateTime StartTime { get; set; }
-        public DateTime EndTIme { get; set;}
+        public DateTime EndTime { get; set;}
         public TokenPass Key { get; set; }
     }
 }

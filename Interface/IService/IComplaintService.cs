@@ -8,5 +8,6 @@ namespace VitalO.Interface.IService
         Task<ComplaintResponse> GetAllComplaints();
         Task<ComplaintResponse> GetComplaintsByUserId(int userId);
         Task<BaseResponse> ResolveComplaint(ResolveComplaintDto resolveComplaint);
+        Task<BaseResponse> CancelComplaint(int Id);
     }
 }

@@ -140,5 +140,36 @@ namespace VitalO.Implementations.Service
             };
         }
 
+        public async Task<BaseResponse> CancelMeeting(int Id)
+        {
+            var meeting = await _meetingRepo.GetMeeting(Id);
+            if (meeting == null)
+            {
+                return new BaseResponse()
+                {
+                    Message = "Meeting Not Found",
+                    Success = false
+                };
+            }
+            meeting.IsDeleted = true;
+            await _meetingRepo.DeleteAsync(meeting);
+            var employeeteam = await _employeeTeamRepo.GetAllAsync(x => x.TeamId == meeting.TeamId);
+            foreach (var x in employeeteam)
+            {
+                var notification = new Notification()
+                {
+                    UserId = null,
+                    EntityId = meeting.Id,
+                    Entity = Entities.Enums.EntityType.Meeting,
+                    Details = $"{meeting.MeetingName} set on {meeting.Date.Date} at {meeting.Date.TimeOfDay} has been cancelled"
+                };
+                await _notificationRepo.CreateAsync(notification);
+            }
+            return new BaseResponse()
+            {
+                Message = "Meeting Cancelled",
+                Success = true
+            };
+        }
     }
 }

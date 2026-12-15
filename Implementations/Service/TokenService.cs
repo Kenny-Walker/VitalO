@@ -46,8 +46,8 @@ namespace VitalO.Implementations.Service
             {
                 UserId = createToken.UserId,
                 TokenKey = RandomNumberGenerator.GetInt32(100000, 9000000).ToString(),
-                StartTime = DateTime.Now,
-                EndTIme = DateTime.Now.AddMinutes(30),
+                StartTime = DateTime.UtcNow,
+                EndTime = DateTime.UtcNow.AddMinutes(30),
                 Key = TokenPass.Active,
             };
             await _tokenRepo.CreateAsync(token);
@@ -63,7 +63,7 @@ namespace VitalO.Implementations.Service
             var tokens = await _tokenRepo.GetAllAsync(x => x.Key == TokenPass.Active);
             foreach (var x in tokens)
             {
-                if(DateTime.Now > x.StartTime && DateTime.Now < x.EndTIme)
+                if(DateTime.Now > x.StartTime && DateTime.Now < x.EndTime)
                 {
                     return new BaseResponse()
                     {
@@ -86,5 +86,44 @@ namespace VitalO.Implementations.Service
             };
         }
 
+        public async Task<TokenResponse> ViewTokens()
+        {
+            var tokens = await _tokenRepo.GetAllAsync();
+            if (tokens == null)
+            {
+                return new TokenResponse()
+                {
+                    Message = "No Tokens Found",
+                    Success = false
+                };
+            }
+            var tokenDtos = tokens.Select(GetTokenDetails).ToList();
+            return new TokenResponse()
+            {
+                Message = "Tokens Found",
+                Success = true,
+                Data = tokenDtos
+            };
+        }
+        public GetTokenDto GetTokenDetails(Token x)
+        {
+            return new GetTokenDto()
+            {
+                Id = x.Id,
+                UserId = x.UserId,
+                User = new GetUserDto()
+                {
+                    FirstName = x.User.FirstName,
+                    LastName = x.User.LastName,
+                    Email = x.User.Email,
+                    Picture = x.User.Picture,
+                    UserType = x.User.UserType,
+                },
+                TokenKey = x.TokenKey,
+                StartTime = x.StartTime,
+                EndTime = x.EndTime,
+                Key = x.Key
+            };
+        }
     }
 }

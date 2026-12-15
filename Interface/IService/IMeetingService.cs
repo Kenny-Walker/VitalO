@@ -7,5 +7,6 @@ namespace VitalO.Interface.IService
         Task<BaseResponse> CreateMeeting(CreateMeetingDto createMeeting);
         Task<BaseResponse> UpdateMeeting(UpdateMeetingDto updateMeeting);
         Task<MeetingResponse> GetTeamMeeting(int TeamId);
+        Task<BaseResponse> CancelMeeting(int Id);
     }
 }
