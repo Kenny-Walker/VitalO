@@ -27,9 +27,7 @@ namespace VitalO.Entities.Workers
         public List<int?> ModelId { get; set; }
         public List<AIModel> Model { get; set; }
         public int? SenderId { get; set; }
-        public User Sender { get; set; }
         public int? ReceiverId { get; set; }
-        public User Receiver { get; set; }
         public string? File { get; set; } = "";
         public string? Info { get; set; }
         public DateTime Time { get; set; } = DateTime.UtcNow;

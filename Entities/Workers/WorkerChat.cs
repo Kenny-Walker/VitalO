@@ -8,9 +8,9 @@ namespace VitalO.Entities.Workers
         public int? TeamId { get; set; }
         public string? ChatName { get; set; }
         public string? ChatDescription { get; set; }
-        public List<WorkerChatAdmin> Admin { get; set; }
+        public string? ChatImage { get; set; }
         public List<int> ModelIds { get; set; }
-        public List<AIModel> AIModel { get; set; }
+        public List<AIModel> AIModels { get; set; }
         public List<WorkerChatMembers> Members { get; set; }
         public List<WorkerMessage> Messages { get; set; }
     }

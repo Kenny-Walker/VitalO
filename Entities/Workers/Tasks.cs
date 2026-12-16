@@ -9,8 +9,8 @@ namespace VitalO.Entities.Workers
         public int TeamId { get; set; }
         public int DesignatorId { get; set; }
         public User Designator { get; set; }
-        public int AsigneeId { get; set; }
-        public User Assignee { get; set; }
+        public List<int?> AsigneeId { get; set; }
+        public List<User> Assignee { get; set; }
         public string TaskName { get; set; }
         public string TaskDescription { get; set; }
         public DateTime DueDate { get; set; }
