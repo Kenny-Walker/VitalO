@@ -271,7 +271,6 @@ namespace VitalO.Implementations.Service
                     isPaid = x.Order.isPaid,
                     isCleared = x.Order.isCleared,
                     isDelivered = x.Order.isDelivered,
-                    TransactionId = x.Order.TransactionId,
                     Transcation = new GetTransactionDto()
                     {
                         Id = x.Order.Transcation.Id,

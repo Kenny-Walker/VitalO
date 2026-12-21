@@ -1,5 +1,5 @@
 ﻿using VitalO.Entities.Finance;
-using VitalO.Implementations.Repository;
+using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -22,13 +22,14 @@ namespace VitalO.Implementations.Service
         public async Task<BaseResponse> FileTaxes()
         {
             var globalToday = DateOnly.FromDateTime(DateTime.UtcNow);
-            var (startDate, endDate, quarter) = GetQuarterRange(globalToday);
+            var (startDate, endDate, periodLabel) = GetYearRange(globalToday);
 
             var incomeList = await _incomeRepo.GetAllAsync(x => x.Date >= startDate && x.Date <= endDate);
-            var expenseList =(await _expenseRepo.GetAllAsync(x => x.Date >= startDate && x.Date <= endDate));
+            var expenseList = await _expenseRepo.GetAllAsync(x => x.Date >= startDate && x.Date <= endDate);
             var taxRate = await _taxRateRepo.CurrentTaxRate(true);
+            var existingTaxes = await _taxRepo.GetTaxes();
 
-            if (taxRate == null)
+            if (incomeList == null || expenseList == null || taxRate == null || existingTaxes == null)
             {
                 return new BaseResponse
                 {
@@ -37,27 +38,48 @@ namespace VitalO.Implementations.Service
                 };
             }
 
-            double calcIncome = 0d;
-            double calcExpenses = 0d;
-            foreach (var item in incomeList)
-            {
-                calcIncome += item.IncomeMonth;
-            }            
-            foreach (var item in expenseList)
-            {
-                calcExpenses += item.ExpenseToday;
-            }
+            double calcIncome = incomeList.Sum(x => x.IncomeMonth);
+            double calcExpenses = expenseList.Sum(x => x.ExpenseToday);
 
-            double? cgt = (taxRate.CGT / 100d) * calcIncome;
-            double? cit = (taxRate.CIT / 100d) * calcIncome;
-            double? dl = (taxRate.DL / 100) * calcIncome;
-            double? vat = (taxRate.VAT / 100d) * calcIncome;
-            double? wht = (taxRate.WHT / 100d) * calcIncome;
+            // Calculate taxes on net income (clamped at 0 if expenses exceed income)
+            double taxableNetIncome = Math.Max(0d, calcIncome - calcExpenses);
+
+            double? cgt = (taxRate.CGT / 100d) * taxableNetIncome;
+            double? cit = (taxRate.CIT / 100d) * taxableNetIncome;
+            double? dl = (taxRate.DL / 100d) * taxableNetIncome;
+            double? vat = (taxRate.VAT / 100d) * taxableNetIncome;
+            double? wht = (taxRate.WHT / 100d) * taxableNetIncome;
             double? totalTax = cgt + cit + dl + vat + wht;
+
+            // Look for an existing annual tax record for this year's date range
+            var existingTax = existingTaxes.FirstOrDefault(t =>
+                t.StartDate == startDate && t.EndDate == endDate);
+
+            if (existingTax != null)
+            {
+                existingTax.Quarter = periodLabel;
+                existingTax.TaxRates = taxRate;
+                existingTax.IncomeAmount = calcIncome;
+                existingTax.ExpenseAmount = calcExpenses;
+                existingTax.CapitalGainsTax = cgt;
+                existingTax.CapitalIncomeTax = cit;
+                existingTax.DevelopmentLevy = dl;
+                existingTax.ValueAddedTax = vat;
+                existingTax.WithholdingTax = wht;
+                existingTax.TaxAmount = totalTax;
+
+                await _taxRepo.UpdateAsync(existingTax);
+
+                return new BaseResponse
+                {
+                    Message = $"Taxes updated successfully for {periodLabel} ({startDate:yyyy-MM-dd} to {endDate:yyyy-MM-dd}).",
+                    Success = true
+                };
+            }
 
             var tax = new Tax
             {
-                Quarter = quarter,
+                Quarter = periodLabel,
                 StartDate = startDate,
                 EndDate = endDate,
                 TaxRates = taxRate,
@@ -70,30 +92,24 @@ namespace VitalO.Implementations.Service
                 WithholdingTax = wht,
                 TaxAmount = totalTax,
             };
+
             await _taxRepo.CreateAsync(tax);
+
             return new BaseResponse
             {
-                Message = $"Taxes filed successfully for {quarter} ({startDate:yyyy-MM-dd} to {endDate:yyyy-MM-dd}).",
+                Message = $"Taxes filed successfully for {periodLabel} ({startDate:yyyy-MM-dd} to {endDate:yyyy-MM-dd}).",
                 Success = true
             };
         }
 
-        private static (DateOnly StartDate, DateOnly EndDate, string Quarter) GetQuarterRange(DateOnly date)
+        private static (DateOnly StartDate, DateOnly EndDate, string Period) GetYearRange(DateOnly date)
         {
             int year = date.Year;
-            (int startMonth, int endMonth, string quarter) = ((date.Month - 1) / 3) switch
-            {
-                0 => (1, 3, "Q1"),
-                1 => (4, 6, "Q2"),
-                2 => (7, 9, "Q3"),
-                _ => (10, 12, "Q4")
-            };
+            var startDate = new DateOnly(year, 1, 1);
+            var endDate = new DateOnly(year, 12, 31);
+            string period = $"FY{year}";
 
-            var startDate = new DateOnly(year, startMonth, 1);
-            int lastDay = DateTime.DaysInMonth(year, endMonth);
-            var endDate = new DateOnly(year, endMonth, lastDay);
-
-            return (startDate, endDate, quarter);
+            return (startDate, endDate, period);
         }
         public async Task<TaxResponse> GetTaxes()
         {

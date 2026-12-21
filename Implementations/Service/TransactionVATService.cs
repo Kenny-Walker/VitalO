@@ -1,5 +1,5 @@
 ﻿using VitalO.Entities;
-using VitalO.Implementations.Repository;
+using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;

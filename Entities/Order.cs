@@ -5,8 +5,7 @@ namespace VitalO.Entities
 {
     public class Order : AuditableEntity
     {
-        public int? TransactionId { get; set; }
-        public Transaction Transcation { get; set; }
+        public Transaction? Transcation { get; set; }
         public int UserId { get; set; }
         public User User { get; set; }
         public int? StoreId { get; set; }

@@ -1,6 +1,6 @@
 ﻿using VitalO.Entities;
 using VitalO.Entities.Finance;
-using VitalO.Implementations.Repository;
+using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;

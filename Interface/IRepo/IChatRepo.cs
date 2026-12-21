@@ -6,6 +6,7 @@ namespace VitalO.Interface.IRepo
     {
         Task<IList<Chat>> GetChatsByUserId(int UserId);
         Task<IList<Chat>> GetAllChats();
-        Task<Chat> GetChatById(int Id);
+        Task<Chat?> GetChatById(int Id);
+        Task<Chat?> GetLatestChatByUserAndModelAsync(int userId, int modelId);
     }
 }

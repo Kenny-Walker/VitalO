@@ -12,7 +12,7 @@ namespace VitalO.Entities.Workers
         public List<int> ModelIds { get; set; }
         public List<AIModel> AIModels { get; set; }
         public List<WorkerChatMembers> Members { get; set; }
-        public List<WorkerMessage> Messages { get; set; }
+        public List<WorkerTeamMessage> Messages { get; set; }
     }
     public class WorkerChat : AuditableEntity
     {

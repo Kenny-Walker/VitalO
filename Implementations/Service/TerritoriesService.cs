@@ -1,6 +1,6 @@
 ﻿using System.Data;
 using VitalO.Entities;
-using VitalO.Implementations.Repository;
+using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -259,7 +259,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = x.Administrator.EmployedOn,
                     isFired = x.Administrator.isFired,
                     TeminationDate = x.Administrator.TeminationDate,
-                    EmployeeAccountId = x.Administrator.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = x.Administrator.EmployeeAccount.Id,
@@ -295,7 +294,6 @@ namespace VitalO.Implementations.Service
                    Latitude = c.Latitude,
                    QRCode = c.QRCode,
                    RegionId = c.RegionId,
-                   ManagerId = c.ManagerId,
                    Manager = new GetEmployeeDto()
                    {
                         Id = c.Id,
@@ -313,7 +311,6 @@ namespace VitalO.Implementations.Service
                         EmployedOn = c.Manager.EmployedOn,
                         isFired = c.Manager.isFired,
                         TeminationDate = c.Manager.TeminationDate,
-                        EmployeeAccountId = c.Manager.EmployeeAccountId,
                         EmployeeAccount = new GetEmployeeAccountDto()
                         {
                             Id = c.Manager.EmployeeAccount.Id,
@@ -358,7 +355,6 @@ namespace VitalO.Implementations.Service
                            EmployedOn = y.Employee.EmployedOn,
                            isFired = y.Employee.isFired,
                            TeminationDate = y.Employee.TeminationDate,
-                           EmployeeAccountId = y.Employee.EmployeeAccountId,
                            EmployeeAccount = new GetEmployeeAccountDto()
                            {
                                Id = y.Employee.EmployeeAccount.Id,
@@ -453,7 +449,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = x.Director.EmployedOn,
                     isFired = x.Director.isFired,
                     TeminationDate = x.Director.TeminationDate,
-                    EmployeeAccountId = x.Director.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = x.Director.EmployeeAccount.Id,
@@ -500,7 +495,6 @@ namespace VitalO.Implementations.Service
                         EmployedOn = c.Administrator.EmployedOn,
                         isFired = c.Administrator.isFired,
                         TeminationDate = c.Administrator.TeminationDate,
-                        EmployeeAccountId = c.Administrator.EmployeeAccountId,
                         EmployeeAccount = new GetEmployeeAccountDto()
                         {
                             Id = c.Administrator.EmployeeAccount.Id,
@@ -526,7 +520,6 @@ namespace VitalO.Implementations.Service
                     },
                     Stores = c.Stores.Select(f => new GetStoreDto
                     {
-
                        Id = f.Id,
                        StoreName = f.StoreName,
                        Address = f.Address,
@@ -536,7 +529,6 @@ namespace VitalO.Implementations.Service
                        Latitude = f.Latitude,
                        QRCode = f.QRCode,
                        RegionId = f.RegionId,
-                       ManagerId = f.ManagerId,
                        Manager = new GetEmployeeDto()
                        {
                             Id = f.Id,
@@ -554,7 +546,6 @@ namespace VitalO.Implementations.Service
                             EmployedOn = f.Manager.EmployedOn,
                             isFired = f.Manager.isFired,
                             TeminationDate = f.Manager.TeminationDate,
-                            EmployeeAccountId = f.Manager.EmployeeAccountId,
                             EmployeeAccount = new GetEmployeeAccountDto()
                             {
                                 Id = f.Manager.EmployeeAccount.Id,
@@ -599,7 +590,6 @@ namespace VitalO.Implementations.Service
                                EmployedOn = y.Employee.EmployedOn,
                                isFired = y.Employee.isFired,
                                TeminationDate = y.Employee.TeminationDate,
-                               EmployeeAccountId = y.Employee.EmployeeAccountId,
                                EmployeeAccount = new GetEmployeeAccountDto()
                                {
                                    Id = y.Employee.EmployeeAccount.Id,

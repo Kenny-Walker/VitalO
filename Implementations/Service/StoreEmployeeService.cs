@@ -119,7 +119,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = x.Employee.EmployedOn,
                     isFired = x.Employee.isFired,
                     TeminationDate = x.Employee.TeminationDate,
-                    EmployeeAccountId = x.Employee.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = x.Employee.EmployeeAccount.Id,

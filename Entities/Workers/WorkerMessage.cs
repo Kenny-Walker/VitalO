@@ -1,8 +1,9 @@
-﻿using VitalO.Entities.Identity;
+﻿using VitalO.Contracts;
+using VitalO.Entities.Identity;
 
 namespace VitalO.Entities.Workers
 {
-    public class WorkerTeamMessage
+    public class WorkerTeamMessage : AuditableEntity
     {
         public int? PreviousMessageId { get; set; }
         public WorkerTeamMessage? PreviousMessage { get; set; }
@@ -11,7 +12,7 @@ namespace VitalO.Entities.Workers
         public AIModel Model { get; set; }
         public int? SenderId { get; set; }
         public User Sender { get; set; }
-        public List<int> ReceiverId { get; set; }
+        public List<int?> ReceiverId { get; set; }
         public List<User> Receivers { get; set; }
         public string? File { get; set; } = "";
         public string? Info { get; set; }
@@ -19,13 +20,13 @@ namespace VitalO.Entities.Workers
         public bool IsScheduled { get; set; }
         public DateTime ScheduledTime { get; set; }
     }
-    public class WorkerMessage
+    public class WorkerMessage : AuditableEntity
     {
         public int? PreviousMessageId { get; set; }
         public WorkerMessage? PreviousMessage { get; set; }
         public int WorkerChatId { get; set; }
-        public List<int?> ModelId { get; set; }
-        public List<AIModel> Model { get; set; }
+        public int? ModelId { get; set; }
+        public AIModel? Model { get; set; }
         public int? SenderId { get; set; }
         public int? ReceiverId { get; set; }
         public string? File { get; set; } = "";

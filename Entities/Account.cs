@@ -17,7 +17,6 @@ namespace VitalO.Entities
     public class EmployeeAccount : AuditableEntity
     {
         public int EmployeeId { get; set; }
-        public Employee Employee { get; set; }
         public string? AccountName { get; set; } = "";
         public string? BankName { get; set; } = "";
         public string? AccountNumber { get; set; } = ""; // 10-digit NUBAN

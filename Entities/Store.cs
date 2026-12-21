@@ -7,7 +7,7 @@ namespace VitalO.Entities
 {
     public class Store : AuditableEntity
     {
-        public int? ManagerId { get; set; }
+        public int? EmployeeId { get; set; }
         public Employee Manager { get; set; } 
         public List<StoreEmployee> StoreEmployees { get; set; }
         public List<StoreSupplier> StoreSuppliers { get; set; }

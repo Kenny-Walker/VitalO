@@ -2,9 +2,11 @@
 {
     public class GetRevenueDto
     {
-        public DateOnly Date { get; set; }
         public double MonthlyRevenue { get; set; }
         public double YearlyRevenue { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
+        public string Quarter { get; set; }
     }
     public class RevenueResponse : BaseResponse
     {

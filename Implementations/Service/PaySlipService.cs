@@ -1,6 +1,6 @@
 ﻿using VitalO.Entities;
 using VitalO.Entities.Finance;
-using VitalO.Implementations.Repository;
+using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -120,7 +120,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = x.Employee.EmployedOn,
                     isFired = x.Employee.isFired,
                     TeminationDate = x.Employee.TeminationDate,
-                    EmployeeAccountId = x.Employee.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = x.Employee.EmployeeAccount.Id,

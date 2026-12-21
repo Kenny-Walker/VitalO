@@ -22,6 +22,7 @@ public class JWTAuthentication : IJWTAuthentication
         claims.Add(new Claim("Email", getUserDto.Email));
         claims.Add(new Claim("FirstName", getUserDto.FirstName));
         claims.Add(new Claim("LastName", getUserDto.LastName));
+        claims.Add(new Claim("UserType", getUserDto.UserType.ToString()));
         var tokenDescriptor = new SecurityTokenDescriptor()
         {
             Subject = new ClaimsIdentity(claims),

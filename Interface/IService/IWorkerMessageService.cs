@@ -10,8 +10,8 @@ namespace VitalO.Interface.IService
     }
     public interface IWorkerTeamMessageService
     {
-        Task<BaseResponse> CreateMessage(CreateWorkerTeamMessageDto createWorkerTeamMessage);
-        Task<BaseResponse> UpdateMessage(UpdateWorkerTeamMessageDto updateWorkerTeamMessage);
-        Task<BaseResponse> DeleteMessage(int Id);
+        Task<BaseResponse> CreateTeamMessage(CreateWorkerTeamMessageDto createWorkerTeamMessage);
+        Task<BaseResponse> UpdateTeamMessage(UpdateWorkerTeamMessageDto updateWorkerTeamMessage);
+        Task<BaseResponse> DeleteTeamMessage(int Id, int UserId);
     }
 }

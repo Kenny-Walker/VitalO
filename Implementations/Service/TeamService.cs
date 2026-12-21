@@ -192,7 +192,6 @@ namespace VitalO.Implementations.Service
                         EmployedOn = e.Employee.EmployedOn,
                         EmployeeType = e.Employee.EmployeeType,
                         TeminationDate = e.Employee.TeminationDate,
-                        EmployeeAccountId = e.Employee.EmployeeAccountId,
                         EmployeeAccount = new GetEmployeeAccountDto()
                         {
                             Id = e.Employee.EmployeeAccount.Id,

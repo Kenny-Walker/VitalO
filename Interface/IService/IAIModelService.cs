@@ -1,5 +1,5 @@
-﻿using VitalO.Entities;
-using VitalO.Models.DTOs;
+﻿using VitalO.Models.DTOs;
+
 namespace VitalO.Interface.IService
 {
     public interface IAIModelService

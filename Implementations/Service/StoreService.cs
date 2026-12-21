@@ -1,7 +1,4 @@
 ﻿using VitalO.Entities;
-using VitalO.Entities.Workers;
-using VitalO.Implementations.Repo;
-using VitalO.Implementations.Repository;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -42,7 +39,8 @@ namespace VitalO.Implementations.Service
                     Success = false
                 };
             }
-            store.ManagerId = assignManager.EmployeeId;
+            store.EmployeeId = assignManager.EmployeeId;
+
             await _storeRepo.UpdateAsync(store);
             var Notification = new Notification()
             {
@@ -254,7 +252,6 @@ namespace VitalO.Implementations.Service
                Latitude = c.Latitude,
                QRCode = c.QRCode,
                RegionId = c.RegionId,
-               ManagerId = c.ManagerId,
                Manager = new GetEmployeeDto()
                {
                     Id = c.Id,
@@ -272,7 +269,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = c.Manager.EmployedOn,
                     isFired = c.Manager.isFired,
                     TeminationDate = c.Manager.TeminationDate,
-                    EmployeeAccountId = c.Manager.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = c.Manager.EmployeeAccount.Id,
@@ -317,7 +313,6 @@ namespace VitalO.Implementations.Service
                        EmployedOn = x.Employee.EmployedOn,
                        isFired = x.Employee.isFired,
                        TeminationDate = x.Employee.TeminationDate,
-                       EmployeeAccountId = x.Employee.EmployeeAccountId,
                        EmployeeAccount = new GetEmployeeAccountDto()
                        {
                            Id = x.Employee.EmployeeAccount.Id,

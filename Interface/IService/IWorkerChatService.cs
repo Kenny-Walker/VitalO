@@ -13,7 +13,7 @@ namespace VitalO.Interface.IService
         Task<BaseResponse> UpdateTeamChat(UpdateWorkerTeamChatDto updateWorkerTeam);
         Task<WorkerTeamChatResponse> GetTeamChats(int UserId);
         Task<BaseResponse> DeleteTeamChat(int Id);
-        Task<WorkerTeamChatResponse> GetAllTeamChats();
+        Task<WorkerTeamChatResponse> GetAllTeamChats(int TeamId);
     }
     public interface IWorkerChatMembersService
     {

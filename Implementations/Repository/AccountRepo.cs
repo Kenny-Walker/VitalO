@@ -31,12 +31,12 @@ namespace VitalO.Implementations.Repo
 
         public async Task<EmployeeAccount> GetAccount(int EmployeeId)
         {
-            return await _Context.EmployeeAccounts.Include(x => x.Employee).ThenInclude(c => c.User).FirstOrDefaultAsync(x => x.EmployeeId == EmployeeId);
+            return await _Context.EmployeeAccounts.FirstOrDefaultAsync(x => x.EmployeeId == EmployeeId);
         }
 
         public async Task<IList<EmployeeAccount>> GetAccounts()
         {
-            return await _Context.EmployeeAccounts.Include(x => x.Employee).ThenInclude(c => c.User).ToListAsync();
+            return await _Context.EmployeeAccounts.ToListAsync();
         }
     }
 }

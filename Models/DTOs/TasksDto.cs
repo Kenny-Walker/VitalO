@@ -9,6 +9,7 @@ namespace VitalO.Models.DTOs
         public int TeamId { get; set; }
         public int DesignatorId { get; set; }
         public List<int?> AsigneeId { get; set; }
+        public DateTime DueDate { get; set; }
         public string TaskName { get; set; }
         public string TaskDescription { get; set; }
 
@@ -18,12 +19,14 @@ namespace VitalO.Models.DTOs
         public int Id { get; set; }
         public int DesignatorId { get; set; }
         public List<int?> AsigneeId { get; set; }
+        public DateTime DueDate { get; set; }
         public string TaskName { get; set; }
         public string TaskDescription { get; set; }
 
     }
     public class GetTasksDto
     {
+        public int Id { get; set; }
         public int TeamId { get; set; }
         public int DesignatorId { get; set; }
         public GetUserDto Designator { get; set; }

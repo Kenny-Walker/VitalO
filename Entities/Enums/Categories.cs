@@ -16,7 +16,8 @@
     {
         Account = 1, Expense, Income, PAYE, PaySlip, Revenue, Salary, Sale, StoreSupplier, Supplier, Tax, TaxRate, 
         User, Announcement, Employee, EmployeeAccount, EmployeeTeam, Meeting, StoreEmployee, Team, AIModel, BioData, Card, Chat,
-        Complaint, Customer, Email, Message, Metric, Order, OrderOTC, Product, Store, State, Region, Token, Transaction, TransactionVAT, VAT, Delivery
+        Complaint, Customer, Email, Message, Metric, Order, OrderOTC, Product, Store, State, Region, Token, Transaction, TransactionVAT, VAT, Delivery, 
+        Task, WorkerTeamChat, WorkerTeamMessage, WorkerChatMembers, WorkerMessage
     }
     public enum ProductType
     {

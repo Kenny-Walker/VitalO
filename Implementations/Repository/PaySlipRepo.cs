@@ -5,7 +5,7 @@ using VitalO.Entities.Workers;
 using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 
-namespace VitalO.Implementations.Repository
+namespace VitalO.Implementations.Repo
 {
     public class PaySlipRepo : GenericRepo<PaySlip>, IPaySlipRepo
     {

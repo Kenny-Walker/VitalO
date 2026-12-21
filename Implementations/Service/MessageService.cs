@@ -1,4 +1,5 @@
-﻿using VitalO.Entities;
+﻿using Microsoft.AspNetCore.Http;
+using VitalO.Entities;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -7,113 +8,92 @@ namespace VitalO.Implementations.Service
 {
     public class MessageService : IMessageService
     {
-        IMessageRepo _messageRepo;
-        IChatRepo _chatRepo;
-        ICustomerRepo _customerRepo;
-        
-        public MessageService(IMessageRepo messageRepo, IChatRepo chatRepo, ICustomerRepo customerRepo)
+        private readonly IMessageRepo _messageRepo;
+        private readonly IChatRepo _chatRepo;
+        private readonly IUserRepo _userRepo;
+        private readonly IAIModelRepo _modelRepo;
+
+        public MessageService(
+            IMessageRepo messageRepo,
+            IChatRepo chatRepo,
+            IUserRepo userRepo,
+            IAIModelRepo modelRepo)
         {
             _messageRepo = messageRepo;
             _chatRepo = chatRepo;
-            _customerRepo = customerRepo;
+            _userRepo = userRepo;
+            _modelRepo = modelRepo;
         }
 
         public async Task<BaseResponse> CreateMessage(CreateMessageDto createMessage)
         {
-            var checkChat = await _chatRepo.GetChatById(createMessage.ChatId);
-            var checkSender = await _customerRepo.GetCustomerByUserId(createMessage.ModelId);
-            var checkReceiver = await _customerRepo.GetCustomerByUserId(createMessage.UserId);
-            if(checkChat == null && (checkSender != null && checkReceiver != null))
+            var (response, _, _) = await CreateMessageWithResultAsync(createMessage);
+            return response;
+        }
+
+        public async Task<(BaseResponse Response, Message? CreatedMessage, int ChatId)> CreateMessageWithResultAsync(
+            CreateMessageDto createMessage)
+        {
+            var user = await _userRepo.GetAsync(x => x.Id == createMessage.UserId);
+            if (user == null)
             {
-                var chat = new Chat
-                {
-                    ModelId = createMessage.ModelId,
-                    UserId = createMessage.UserId,
-                };
-                await _chatRepo.CreateAsync(chat);
-                var path = Path.Combine(Directory.GetCurrentDirectory() + "..\\Images\\FileAttachments\\");
-                if (!System.IO.Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                var attachmentPath = "";
-                if (createMessage.File != null)
-                {
-                    var fileName = Path.GetFileNameWithoutExtension(createMessage.File.FileName);
-                    var filePath = Path.Combine(path, fileName);
-                    var extension = Path.GetExtension(createMessage.File.FileName);
-                    if (!System.IO.Directory.Exists(filePath))
-                    {
-                        using (var ms = new MemoryStream())
-                        {
-                            await createMessage.File.CopyToAsync(ms);
-                            byte[] imageBytes = ms.ToArray();
-                            string base64String = Convert.ToBase64String(imageBytes);
-                            attachmentPath = base64String;
-                        }
-                    }
-                }
-                var message = new Message()
-                {
-                    ChatId = chat.Id,
-                    ModelId = createMessage.ModelId,
-                    UserId = createMessage.UserId,
-                    Info = createMessage.Info,
-                    Time = DateTime.Now,
-                    File = attachmentPath,
-                };
-                await _messageRepo.CreateAsync(message);
-                return new BaseResponse()
-                {
-                    Message = "Chat Created",
-                    Success = true
-                };
+                return (new BaseResponse { Message = "Invalid User", Success = false }, null, 0);
             }
-            else if (checkChat != null && (checkSender != null && checkReceiver != null))
+
+            var model = createMessage.ModelId > 0
+                ? await _modelRepo.GetAIModel(createMessage.ModelId)
+                : await _modelRepo.GetActiveAIModel();
+
+            if (model == null)
             {
-                var path = Path.Combine(Directory.GetCurrentDirectory() + "..\\Images\\FileAttachments\\");
-                if (!System.IO.Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                var attachmentPath = "";
-                if (createMessage.File != null)
-                {
-                    var fileName = Path.GetFileNameWithoutExtension(createMessage.File.FileName);
-                    var filePath = Path.Combine(path, fileName);
-                    var extension = Path.GetExtension(createMessage.File.FileName);
-                    if (!System.IO.Directory.Exists(filePath))
-                    {
-                        using (var ms = new MemoryStream())
-                        {
-                            await createMessage.File.CopyToAsync(ms);
-                            byte[] imageBytes = ms.ToArray();
-                            string base64String = Convert.ToBase64String(imageBytes);
-                            attachmentPath = base64String;
-                        }
-                    }
-                }
-                var message = new Message()
-                {
-                    ChatId = createMessage.ChatId,
-                    ModelId = createMessage.ModelId,
-                    UserId = createMessage.UserId,
-                    Info = createMessage.Info,
-                    Time = DateTime.Now,
-                    File = attachmentPath,
-                };
-                await _messageRepo.CreateAsync(message);
-                return new BaseResponse()
-                {
-                    Message = "Message Created",
-                    Success = true
-                };
+                return (new BaseResponse { Message = "Invalid AI Model", Success = false }, null, 0);
             }
-            return new BaseResponse()
+
+            var existingChat = createMessage.ChatId > 0
+                ? await _chatRepo.GetChatById(createMessage.ChatId)
+                : null;
+
+            bool createdNewChat = false;
+            if (existingChat == null)
             {
-                Message = "Invalid Message",
-                Success = false
+                existingChat = new Chat
+                {
+                    ModelId = model.Id,
+                    UserId = createMessage.UserId,
+                    Messages = new List<Message>()
+                };
+                await _chatRepo.CreateAsync(existingChat);
+                createdNewChat = true;
+            }
+
+            var attachment = await ReadAttachmentAsBase64Async(createMessage.File);
+
+            var now = DateTime.UtcNow;
+            var scheduledTime = createMessage.ScheduledTime ?? now;
+            var isFutureScheduled = createMessage.IsScheduled && scheduledTime > now;
+
+            var message = new Message
+            {
+                ChatId = existingChat.Id,
+                ModelId = model.Id,
+                UserId = createMessage.UserId,
+                Info = createMessage.Info,
+                Time = now,
+                File = attachment,
+                IsScheduled = isFutureScheduled,
+                ScheduledTime = scheduledTime
             };
+
+            await _messageRepo.CreateAsync(message);
+
+            return (
+                new BaseResponse
+                {
+                    Message = createdNewChat ? "Chat Created" : "Message Created",
+                    Success = true
+                },
+                message,
+                existingChat.Id);
         }
 
         public async Task<BaseResponse> DeleteMessage(int Id)
@@ -121,39 +101,37 @@ namespace VitalO.Implementations.Service
             var message = await _messageRepo.GetMessageById(Id);
             if (message == null)
             {
-                return new BaseResponse()
-                {
-                    Message = "Message doesn't exist",
-                    Success = false
-                };
+                return new BaseResponse { Message = "Message doesn't exist", Success = false };
             }
+
             message.IsDeleted = true;
             await _messageRepo.DeleteAsync(message);
-            return new BaseResponse()
-            {
-                Success = true,
-                Message = "Message Updated"
-            };
+            return new BaseResponse { Success = true, Message = "Message Deleted" };
         }
 
         public async Task<BaseResponse> EditMessage(UpdateMessageDto updateMessage)
         {
             var message = await _messageRepo.GetMessageById(updateMessage.Id);
-            if(message == null)
+            if (message == null)
             {
-                return new BaseResponse()
-                {
-                    Message = "Message doesn't exist",
-                    Success = false
-                };
+                return new BaseResponse { Message = "Message doesn't exist", Success = false };
             }
+
             message.Info = updateMessage.Info;
             await _messageRepo.UpdateAsync(message);
-            return new BaseResponse()
+            return new BaseResponse { Success = true, Message = "Message Updated" };
+        }
+
+        private static async Task<string> ReadAttachmentAsBase64Async(IFormFile? file)
+        {
+            if (file == null || file.Length == 0)
             {
-                Success = true,
-                Message = "Message Updated"
-            };
+                return string.Empty;
+            }
+
+            using var ms = new MemoryStream();
+            await file.CopyToAsync(ms);
+            return Convert.ToBase64String(ms.ToArray());
         }
     }
 }

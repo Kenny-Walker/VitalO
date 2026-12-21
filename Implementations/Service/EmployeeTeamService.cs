@@ -1,5 +1,4 @@
 ﻿using VitalO.Entities.Workers;
-using VitalO.Implementations.Repository;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -59,7 +58,6 @@ namespace VitalO.Implementations.Service
                     EmployedOn = e.Employee.EmployedOn,
                     EmployeeType = e.Employee.EmployeeType,
                     TeminationDate = e.Employee.TeminationDate,
-                    EmployeeAccountId = e.Employee.EmployeeAccountId,
                     EmployeeAccount = new GetEmployeeAccountDto()
                     {
                         Id = e.Employee.EmployeeAccount.Id,
@@ -108,7 +106,6 @@ namespace VitalO.Implementations.Service
                             EmployedOn = y.Employee.EmployedOn,
                             EmployeeType = y.Employee.EmployeeType,
                             TeminationDate = y.Employee.TeminationDate,
-                            EmployeeAccountId = y.Employee.EmployeeAccountId,
                             EmployeeAccount = new GetEmployeeAccountDto()
                             {
                                 Id = y.Employee.EmployeeAccount.Id,

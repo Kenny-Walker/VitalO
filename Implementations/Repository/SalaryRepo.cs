@@ -4,7 +4,7 @@ using VitalO.Entities.Finance;
 using VitalO.Implementations.Repo;
 using VitalO.Interface.IRepo;
 
-namespace VitalO.Implementations.Repository
+namespace VitalO.Implementations.Repo
 {
     public class SalaryRepo : GenericRepo<Salary>, ISalaryRepo
     {

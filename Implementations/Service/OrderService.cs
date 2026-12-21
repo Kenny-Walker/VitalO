@@ -3,7 +3,6 @@ using VitalO.Entities.Finance;
 using VitalO.Entities.Identity;
 using VitalO.Entities.Workers;
 using VitalO.Implementations.Repo;
-using VitalO.Implementations.Repository;
 using VitalO.Interface.IRepo;
 using VitalO.Interface.IService;
 using VitalO.Models.DTOs;
@@ -275,7 +274,6 @@ namespace VitalO.Implementations.Service
                 isPaid = x.isPaid,
                 isCleared = x.isCleared,
                 isDelivered = x.isDelivered,
-                TransactionId = x.TransactionId,
                 Transcation = new GetTransactionDto()
                 {
                     Id = x.Transcation.Id,

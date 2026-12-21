@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using VitalO.Entities.Finance;
 using VitalO.Entities.Workers;
+using VitalO.Entities.Identity;
 
 namespace VitalO.Context
 {
@@ -12,6 +13,7 @@ namespace VitalO.Context
         {
 
         }
+        public DbSet<User> Users { get; set; }
         public DbSet<Owner> Owners { get; set; }
         public DbSet<Account> Accounts { get; set; }
         public DbSet<AIModel> AIModels { get; set; }
@@ -24,7 +26,7 @@ namespace VitalO.Context
         public DbSet<Message> Messages { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<Product> Products { get; set; }
-        public DbSet<Region> Regions { get; set; } 
+        public DbSet<Region> Regions { get; set; }
         public DbSet<State> States { get; set; }
         public DbSet<Store> Stores { get; set; }
         public DbSet<Token> Tokens { get; set; }
@@ -54,5 +56,45 @@ namespace VitalO.Context
         public DbSet<PaySlip> PaySlips { get; set; }
         public DbSet<StoreSupplier> StoreSuppliers { get; set; }
         public DbSet<Delivery> Deliveries { get; set; }
+        public DbSet<Tasks> Tasks { get; set; }
+        public DbSet<WorkerChat> WorkerChats { get; set; }
+        public DbSet<WorkerChatMembers> WorkerChatMembers { get; set; }
+        public DbSet<WorkerMessage> WorkerMessages { get; set; }
+        public DbSet<WorkerTeamMessage> WorkerTeamMessages { get; set; }
+        public DbSet<WorkerTeamChat> WorkerTeamChats { get; set; }
+        public DbSet<AIModelLineage> AIModelLineages { get; set; }
+        public DbSet<AIKnowledgeItem> AIKnowledgeItems { get; set; }
+        public DbSet<AIInteractionLog> AIInteractionLogs { get; set; }
+        public DbSet<AIKnowledgeChunk> AIKnowledgeChunks { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<AIModel>(entity =>
+            {
+                entity.HasOne(m => m.ParentModel)
+                      .WithMany()
+                      .HasForeignKey(m => m.ParentModelId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<AIModelLineage>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+                entity.HasIndex(x => new { x.ChildModelId, x.ParentModelId }).IsUnique();
+                entity.Property(x => x.Weight).HasColumnType("decimal(6,4)");
+
+                entity.HasOne(x => x.ParentModel)
+                      .WithMany(m => m.ChildLineages)
+                      .HasForeignKey(x => x.ParentModelId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.ChildModel)
+                      .WithMany(m => m.ParentLineages)
+                      .HasForeignKey(x => x.ChildModelId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+        }
     }
 }

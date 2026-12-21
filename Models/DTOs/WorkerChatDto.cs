@@ -7,7 +7,7 @@ namespace VitalO.Models.DTOs
 {
     public class CreateWorkerTeamChatDto
     {
-        public int? TeamId { get; set; }
+        public int TeamId { get; set; }
         public string? ChatName { get; set; }
         public string? ChatDescription { get; set; }
         public IFormFile? ChatImage { get; set; }
@@ -31,7 +31,7 @@ namespace VitalO.Models.DTOs
         public GetUserDto Receiver { get; set; }
         public List<GetWorkerMessageDto> Messages { get; set; }
     }
-    public class GetWorkerTeamChatDto : AuditableEntity
+    public class GetWorkerTeamChatDto
     {
         public int Id { get; set; }
         public int? TeamId { get; set; }

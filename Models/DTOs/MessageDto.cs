@@ -1,4 +1,4 @@
-﻿using VitalO.Entities;
+﻿using Microsoft.AspNetCore.Http;
 
 namespace VitalO.Models.DTOs
 {
@@ -9,13 +9,17 @@ namespace VitalO.Models.DTOs
         public int UserId { get; set; }
         public IFormFile? File { get; set; }
         public string? Info { get; set; }
+        public bool IsScheduled { get; set; }
+        public DateTime? ScheduledTime { get; set; }
     }
+
     public class UpdateMessageDto
     {
         public int Id { get; set; }
-        public string Info { get; set; }
+        public string Info { get; set; } = string.Empty;
         public DateTime Time { get; set; }
     }
+
     public class GetMessageDto
     {
         public int Id { get; set; }
@@ -25,10 +29,12 @@ namespace VitalO.Models.DTOs
         public string? File { get; set; }
         public string? Info { get; set; }
         public DateTime Time { get; set; }
+        public bool IsScheduled { get; set; }
+        public DateTime ScheduledTime { get; set; }
     }
+
     public class MessageResponse : BaseResponse
     {
         public List<GetMessageDto> Data { get; set; } = new List<GetMessageDto>();
     }
-
 }

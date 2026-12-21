@@ -15,7 +15,6 @@ namespace VitalO.Entities.Workers
         public Salary Salary { get; set; }
         public bool isFired { get; set; } = false;
         public DateOnly? TeminationDate { get; set; }
-        public int? EmployeeAccountId { get; set; }
         public EmployeeAccount EmployeeAccount { get; set; }
     }
 }
